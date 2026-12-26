@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-A production-oriented, multi-tenant RAG knowledge platform: create
+I am building AIKA, a production-oriented, multi-tenant RAG knowledge platform: create
 isolated knowledge collections, ingest documents, ask questions against
 those sources, and get grounded answers with traceable citations.
 
@@ -13,9 +13,9 @@ those sources, and get grounded answers with traceable citations.
 owned collections with enforced tenant isolation are live. No document
 ingestion or RAG yet; see `docs/architecture.md` for the full roadmap.
 
-**Verification note:** v0.2 has now been run through a real
+**Verification note:** I have now run v0.2 through a real
 `docker compose up`, not just the local-Postgres verification described
-below. That run surfaced two real gaps, both now fixed: (1) the
+below. That run surfaced two real gaps, and I have fixed both: (1) the
 `backend` service had no `healthcheck`, so a crashed uvicorn worker
 still showed as `Up` in `docker compose ps` — the one thing that's
 supposed to tell you a service is actually working; and (2) an existing
@@ -227,3 +227,10 @@ v0.1 (this checkpoint) → v0.2 identity/tenancy → v0.3 document
 lifecycle → v0.4 retrieval + evaluation baseline → v0.5 grounded QA →
 v0.6 conversations/UI → v0.7 hardening → v0.8 evaluation → v1.0.
 Full detail in `docs/architecture.md`.
+
+---
+
+<p align="center">
+  Built by me, <a href="https://github.com/Kavin-JS">Kavin J S</a>.<br>
+  <a href="https://kavinjs.me">Portfolio</a> · <a href="https://www.linkedin.com/in/kavinjs/">LinkedIn</a> · <a href="https://leetcode.com/u/kavinjs/">LeetCode</a> · <a href="mailto:kavinjs.dev@gmail.com">Email</a>
+</p>
