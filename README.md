@@ -231,6 +231,6 @@ Full detail in `docs/architecture.md`.
 ---
 
 <p align="center">
-  Built by me, <a href="https://github.com/Kavin-JS">Kavin J S</a>.<br>
+  Tenant zero: <a href="https://github.com/Kavin-JS">Kavin J S</a>. Everyone else gets a 404.<br>
   <a href="https://kavinjs.me">Portfolio</a> · <a href="https://www.linkedin.com/in/kavinjs/">LinkedIn</a> · <a href="https://leetcode.com/u/kavinjs/">LeetCode</a> · <a href="mailto:kavinjs.dev@gmail.com">Email</a>
 </p>
