@@ -5,6 +5,12 @@
   </picture>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/api-docs.png" alt="API docs listing the health, auth and collections endpoints" width="100%">
+</p>
+
+<p align="center"><sub>The v0.2 API, from the backend's own docs page.</sub></p>
+
 I am building AIKA, a production-oriented, multi-tenant RAG knowledge platform: create
 isolated knowledge collections, ingest documents, ask questions against
 those sources, and get grounded answers with traceable citations.
