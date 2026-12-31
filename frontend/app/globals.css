@@ -1,5 +1,13 @@
+/* A library catalogue card: a knowledge base filed in a drawer, with its status rubber-stamped. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
+  --drawer: #123c31;
+  --card: #f4e9cb;
+  --ink: #1c1a15;
+  --rule: #9db4c4;
+  --red: #a8261b;
+  --blue: #1f4a8c;
+  --type: "Courier Prime", "Courier New", Courier, monospace;
 }
 
 * {
@@ -8,6 +16,114 @@
 
 body {
   margin: 0;
-  color: #111;
-  background: #fff;
+  color: var(--ink);
+  background: var(--drawer);
+  font: 400 18px/32px var(--type);
+}
+
+main {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  grid-template-columns: minmax(0, 880px);
+  padding: 32px 16px 48px;
+}
+
+/* The card: ruled lines every 32px, a red head rule and margin, and the drawer rod's hole. */
+.card {
+  position: relative;
+  padding: 40px 56px 96px 96px;
+  border-radius: 14px 14px 4px 4px;
+  background:
+    linear-gradient(90deg, transparent 68px, var(--red) 68px 70px, transparent 70px),
+    repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px) 0 8px,
+    var(--card);
+  box-shadow: 10px 10px 0 rgb(0 0 0 / 0.35);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  bottom: 28px;
+  left: calc(50% - 18px);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--drawer);
+}
+
+h1 {
+  margin: 0;
+  font: 700 clamp(40px, 7vw, 76px) / 1.02 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.version {
+  margin: 16px 0 0;
+  padding-bottom: 14px;
+  border-bottom: 3px double var(--red);
+}
+
+h2 {
+  margin: 32px 0 0;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+p {
+  margin: 0;
+}
+
+section p strong,
+code {
+  font: 700 18px var(--type);
+}
+
+.entries {
+  position: relative;
+  min-height: 96px;
+}
+
+/* Rubber stamp. It repeats the "Reachable" line, so it is hidden from screen readers. */
+.stamp {
+  position: absolute;
+  right: 0;
+  top: -12px;
+  padding: 10px 20px;
+  border: 4px double currentColor;
+  border-radius: 8px;
+  color: var(--blue);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+  transform: rotate(-9deg);
+}
+
+.stamp.no,
+.error {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.error {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 32px 20px 96px 40px;
+    background:
+      linear-gradient(90deg, transparent 22px, var(--red) 22px 24px, transparent 24px),
+      repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px) 0 8px,
+      var(--card);
+  }
+
+  .stamp {
+    position: static;
+    display: inline-block;
+    margin-top: 24px;
+  }
 }
