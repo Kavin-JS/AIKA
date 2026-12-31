@@ -92,6 +92,7 @@ Requires Docker and Docker Compose.
 
 ```bash
 cp .env.example .env
+echo "SECRET_KEY=$(python3 -c 'import secrets; print(secrets.token_hex(32))')" >> .env
 docker compose up
 ```
 
