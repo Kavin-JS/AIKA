@@ -1,99 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AIKA · Kavin J S</title><meta name="description" content="Multi-tenant knowledge platform: auth and tenant isolation done, retrieval not built yet."><link rel="icon" href="data:,">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;800;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-<style>
-:root{--blue:#2438c4;--navy:#121a45;--manila:#f3d07c;--card:#fffdf4;--red:#c73322;--serif:Besley,Georgia,serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{overflow-x:clip}html{scroll-behavior:smooth}
-body{background:var(--card);color:var(--navy);font:400 21px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
-img{max-width:100%;height:auto;display:block}
-.wrap{max-width:1320px;margin:auto;padding:0 clamp(20px,4vw,52px)}
-h1,h2{font-family:var(--serif);font-weight:900;line-height:1;text-wrap:balance}
-h2{font-size:clamp(46px,6.6vw,98px)}
-a{color:inherit}:focus-visible{outline:4px solid #ff8a3d;outline-offset:3px}
-.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:6px;border:3px solid currentColor;font-weight:700;text-decoration:none}
-.btn.fill{background:var(--manila);border-color:var(--manila);color:var(--navy)}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-header{background:var(--blue);color:var(--card);min-height:100svh;display:flex;align-items:center;padding:40px 0}
-header .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-h1{font-size:clamp(80px,12vw,170px);line-height:.9;white-space:nowrap}
-.lead{font-size:clamp(23px,2.2vw,31px);line-height:1.35;margin:22px 0 10px;max-width:26ch}
-.state{margin-bottom:28px;color:var(--manila);font-weight:700}
-.who{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px;font-weight:700}
-.who button{min-height:46px;padding:0 20px;border-radius:6px;border:2px solid var(--card);background:none;color:inherit;font:inherit;cursor:pointer}
-.who button[aria-pressed=true]{background:var(--card);color:var(--blue)}
-.cab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:var(--navy);padding:14px;border-radius:10px}
-.drawer{aspect-ratio:1/1.02;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#33449f;color:var(--card);border:0;border-radius:4px;cursor:pointer;font:700 18px/1.2 "Atkinson Hyperlegible",sans-serif;padding:8px;transition:background-color .2s,transform .15s}
-.drawer:hover{transform:scale(1.03)}
-.tag{display:grid;place-items:center;width:100%;min-height:52px;border:3px solid #8f9be0;border-radius:3px;padding:4px;overflow-wrap:anywhere}
-.pull{width:44%;height:12px;border-radius:0 0 12px 12px;background:#8f9be0}
-.drawer.mine{background:var(--manila);color:var(--navy)}.drawer.mine .tag{background:var(--card);border-color:var(--navy)}.drawer.mine .pull{background:var(--navy)}
-.slip{background:var(--card);color:var(--navy);border-radius:10px;padding:18px 22px;margin-top:14px;min-height:138px}
-.slip code{display:block;font-size:18px;overflow-wrap:anywhere}
-.slip b{font:900 40px/1.2 var(--serif);display:block}.slip.no b{color:var(--red)}
-.sim{font-size:16px;margin-top:10px;color:#cdd3ff}
-.nojs .who,.nojs .slip{display:none}
-.sec{padding:110px 0}
-.intro{font-size:clamp(23px,2.4vw,32px);line-height:1.4;max-width:34ch;margin-top:28px}
-.same{background:var(--manila)}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:48px}
-.ticket{background:var(--card);padding:32px;border-radius:10px}
-.ticket h3{font:800 30px/1.2 var(--serif);margin-bottom:14px}
-.ticket .code{font:900 clamp(90px,13vw,180px)/1 var(--serif);color:var(--red)}
-pre{font-size:clamp(15px,1.7vw,22px);line-height:1.8;background:var(--navy);color:var(--card);padding:30px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:24px}
-mark{background:var(--manila);color:var(--navy);padding:0 4px}
-.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;margin-top:48px}
-.facts div{border-top:3px solid var(--navy);padding:24px 0 40px}
-.facts h3{font:800 clamp(30px,3.2vw,44px)/1.1 var(--serif);margin-bottom:10px}
-.shelfsec{background:var(--navy);color:var(--card)}
-.shelf{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;margin-top:56px;border-bottom:18px solid var(--manila)}
-.shelf li{height:calc(var(--h)*1px);display:flex;flex-direction:column;gap:14px;padding:24px 16px;border-radius:8px 8px 0 0;line-height:1.35}
-.shelf b{font:900 clamp(30px,3vw,42px)/1.05 var(--serif)}.shelf em{margin-top:auto;font-style:normal;font-weight:700}
-.done{background:var(--manila);color:var(--navy)}.todo{border:3px dashed #8f9be0;border-bottom:0;color:#cdd3ff}
-.api{background:var(--blue);color:var(--card)}
-.api figure img{width:100%;border-radius:10px;margin-top:48px;background:#fff}figcaption{margin-top:14px}
-.run{background:var(--manila)}
-.by{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;margin-top:64px;border-top:3px solid var(--navy);padding-top:22px}
-@media(max-width:900px){header .wrap,.pair,.facts{grid-template-columns:minmax(0,1fr)}.cab{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px}.drawer{font-size:15px;aspect-ratio:1/.9;gap:8px}h1{font-size:26vw}.sec{padding:72px 0}.shelf{grid-template-columns:minmax(0,1fr);border:0;border-left:12px solid var(--manila);padding-left:12px}.shelf li{height:auto;min-height:150px;border-radius:0 8px 8px 0}.todo{border-bottom:3px dashed #8f9be0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
-</style></head><body class="nojs">
-<header><div class="wrap"><div>
-<h1>AIKA</h1><p class="lead">A multi-tenant knowledge platform being built to give cited answers. Accounts and isolation work today.</p><p class="state">In development, v0.2</p>
-<div class="row"><a class="btn fill" href="https://github.com/Kavin-JS/AIKA">Code on GitHub</a><a class="btn" href="#run">Run it</a></div></div>
-<div><div class="who" role="group" aria-label="Signed in as"><span>Signed in as</span><button aria-pressed="true" data-u="0">Asha</button><button aria-pressed="false" data-u="1">Bruno</button><button aria-pressed="false" data-u="2">Chen</button></div>
-<div class="cab"><button class="drawer mine" data-i="0"><span class="tag">Lecture notes</span><span class="pull"></span></button><button class="drawer" data-i="1"><span class="tag">No. 2</span><span class="pull"></span></button><button class="drawer" data-i="2"><span class="tag">No. 3</span><span class="pull"></span></button><button class="drawer mine" data-i="3"><span class="tag">Thesis reading</span><span class="pull"></span></button><button class="drawer" data-i="4"><span class="tag">No. 5</span><span class="pull"></span></button><button class="drawer" data-i="5"><span class="tag">No. 6</span><span class="pull"></span></button><button class="drawer" data-i="6"><span class="tag">No. 7</span><span class="pull"></span></button><button class="drawer mine" data-i="7"><span class="tag">Tax questions</span><span class="pull"></span></button><button class="drawer" data-i="8"><span class="tag">No. 9</span><span class="pull"></span></button><button class="drawer" data-i="9"><span class="tag">No. 10</span><span class="pull"></span></button><button class="drawer" data-i="10"><span class="tag">No. 11</span><span class="pull"></span></button><button class="drawer mine" data-i="11"><span class="tag">Travel plans</span><span class="pull"></span></button></div>
-<div class="slip" id="slip" role="status"><b>Open a drawer</b>Yours open. Try someone else’s, then an empty number.</div>
-<p class="sim">A simulation of the ownership rule, with made-up people and collections.</p></div></div></header>
-<main>
-<section class="sec"><div class="wrap"><h2>What works today</h2><p class="intro">You can register, sign in, and keep knowledge collections that only you can see.</p><p class="intro"><strong>There is no document upload or question answering yet.</strong> The goal is answers grounded in your documents with traceable citations; the identity and tenancy layer came first.</p></div></section>
-<section class="sec same"><div class="wrap"><h2>404, not 403</h2><p class="intro">Someone else’s collection looks exactly like one that does not exist.</p>
-<div class="pair"><div class="ticket"><h3>Another user’s collection</h3><div class="code">404</div><p>Collection not found</p></div><div class="ticket"><h3>A collection that never existed</h3><div class="code">404</div><p>Collection not found</p></div></div>
-<p class="intro">Every lookup filters by owner and id in the same database query.</p>
-<pre tabindex="0">collection = (
-    db.query(Collection)
-    .filter(Collection.id == collection_id,
-            <mark>Collection.owner_id == current_user.id</mark>)
-    .first()
-)
-if collection is None:
-    raise _not_found_error</pre></div></section>
-<section class="sec"><div class="wrap"><h2>Other sign-in rules</h2><div class="facts"><div><h3>Passwords</h3><p>Argon2id hashes.</p></div><div><h3>Sessions</h3><p>JWT in an HttpOnly, SameSite=Lax cookie. Logout clears the cookie but does not revoke the token.</p></div><div><h3>Login errors</h3><p>Wrong email and wrong password give the same reply, and both run a hash check.</p></div><div><h3>Stack</h3><p>FastAPI, PostgreSQL, SQLAlchemy, Alembic, Next.js, Docker Compose.</p></div></div></div></section>
-<section class="sec shelfsec"><div class="wrap"><h2>Two volumes written</h2><ol class="shelf"><li class="done" style="--h:420"><b>v0.1</b><span>Skeleton, health checks</span><em>Done</em></li><li class="done" style="--h:480"><b>v0.2</b><span>Auth and owned collections</span><em>Done</em></li><li class="todo" style="--h:400"><b>v0.3</b><span>Document lifecycle</span><em>Not built</em></li><li class="todo" style="--h:450"><b>v0.4</b><span>Retrieval and evaluation baseline</span><em>Not built</em></li><li class="todo" style="--h:390"><b>v0.5</b><span>Grounded answers</span><em>Not built</em></li><li class="todo" style="--h:460"><b>v0.6 to v1.0</b><span>Chat UI, hardening, evaluation</span><em>Not built</em></li></ol><p class="intro">The backend has 24 test functions covering auth, collections, tenancy and health, run in CI with ruff and mypy. The web page is only a backend status screen so far. Emails are not yet case-normalised.</p></div></section>
-<section class="sec api"><div class="wrap"><h2>The v0.2 API</h2><figure><img src="shots/api.png" width="1440" height="900" loading="lazy" alt="Interactive API documentation listing health, auth and collection endpoints"><figcaption>The backend’s own docs page, run locally.</figcaption></figure></div></section>
-<section class="sec run" id="run"><div class="wrap"><h2>Run it</h2><pre>git clone https://github.com/Kavin-JS/AIKA.git &amp;&amp; cd AIKA
-cp .env.example .env
-echo "SECRET_KEY=$(python3 -c 'import secrets; print(secrets.token_hex(32))')" &gt;&gt; .env
-docker compose up
-docker compose exec backend alembic upgrade head   # second terminal</pre><p class="intro">Web on localhost:3000, API docs on localhost:8000/docs.</p><div class="row" style="margin-top:32px"><a class="btn" href="https://github.com/Kavin-JS/AIKA">Code on GitHub</a></div><div class="by"><span>Built by Kavin J S</span><a href="https://kavinjs.me">kavinjs.me</a></div></div></section>
-</main>
-<script>
-document.body.classList.remove('nojs');
-const cards=[["Lecture notes",0],["Lease papers",1],["Recipes",2],["Thesis reading",0],null,["Team handbook",1],["Field reports",2],["Tax questions",0],["Product specs",1],null,["Grant drafts",2],["Travel plans",0]],users=['Asha', 'Bruno', 'Chen'],drawers=[...document.querySelectorAll('.drawer')],slip=document.getElementById('slip');let me=0;
-const idle=slip.innerHTML;
-drawers.forEach((d,i)=>d.onclick=()=>{const c=cards[i],ok=c&&c[1]===me;slip.className='slip'+(ok?'':' no');
-slip.innerHTML=`<code>GET /api/v1/collections/${i+1}</code><b>${ok?'200 OK':'404 Not Found'}</b>${ok?c[0]+', owned by '+users[me]:'Collection not found'}`});
-document.querySelectorAll('.who button').forEach(b=>b.onclick=()=>{me=+b.dataset.u;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-drawers.forEach((d,i)=>{const mine=cards[i]&&cards[i][1]===me;d.classList.toggle('mine',!!mine);d.firstChild.textContent=mine?cards[i][0]:'No. '+(i+1)});slip.className='slip';slip.innerHTML=idle});
-</script>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIKA: each account gets a library of its own</title>
+  <meta name="description" content="AIKA is a knowledge base in development. Accounts and private collections work. Try the collections API and see why another account's collection answers 404.">
+  <meta name="theme-color" content="#0d2119">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/AIKA/assets/brygada-1918-latin-wght-normal-ByBhaLGZ.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/AIKA/assets/albert-sans-latin-wght-normal-B9M6Mk2P.woff2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316352b'/%3E%3Cpath d='M7 7h5v18H7zM13.5 10h4v15h-4z' fill='%23ece6d6'/%3E%3Cpath d='m19 9 4.5-1 4 17-4.500 1z' fill='%23d9a441'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="/AIKA/assets/index-Bpgw4I1N.js"></script>
+  <link rel="modulepreload" crossorigin href="/AIKA/assets/rolldown-runtime-Dl_DZoUm.js">
+  <link rel="stylesheet" crossorigin href="/AIKA/assets/index-BXYY2eGE.css">
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
